@@ -1,5 +1,5 @@
 # Tools & AI Disclosure — InteractUp Nexus Hackathon, Round 1
-Team: <TEAM NEXORA> | Member: <S.AVINASH REDDY>
+Team: TEAM NEXORA | Member: S.AVINASH REDDY
 
 ## Languages & technologies
 | Purpose | Tool |
@@ -11,7 +11,7 @@ Team: <TEAM NEXORA> | Member: <S.AVINASH REDDY>
 | Accessibility | ARIA labels, keyboard navigation, prefers-reduced-motion |
 
 ## Development tools
-Code editor: < VS Code> | Version control: Git + GitHub | Hosting: <GitHub Pages / Netlify / Vercel> | Browser testing: <Chrome, Firefox, mobile>
+Code editor: VS Code | Version control: Git + GitHub | Hosting: GitHub Pages / Netlify / Vercel | Browser testing: Chrome, Firefox, mobile
 
 ## AI tools used
 | Tool | Used for | Human work on top |
