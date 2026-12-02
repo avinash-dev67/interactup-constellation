@@ -16,7 +16,7 @@ Code editor: < VS Code> | Version control: Git + GitHub | Hosting: <GitHub Pages
 ## AI tools used
 | Tool | Used for | Human work on top |
 |---|---|---|
-| Claude (Anthropic) | Concept brainstorming; first draft of the site code, README and submission documents | <what we reviewed, changed, tested, rewrote as a end user> |
+| Claude (Anthropic) | Concept brainstorming; first draft of the site code, README and submission documents | <what we reviewed, changed, tested, rewrote as a end user to develop an extended version of website for the existing InteractUp's website.> |
 
 ## Assets
 No external images, fonts, libraries or frameworks. All visuals are generated in code.
