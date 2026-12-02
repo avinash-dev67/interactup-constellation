@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InteractUp Constellation — Reimagined</title>
+<meta name="description" content="InteractUp reimagined as a living constellation. Fly through it, don't scroll it.">
+<style>:root{--bg:#05060f;--ink:#eef0ff;--mute:#9aa0c8;--a:#6c5ce7;--b:#00d4ff;--c:#ff7a59;--glass:rgba(255,255,255,.06)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif}
+#sky{position:fixed;inset:0;width:100%;height:100%}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,#05060f 100%)}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 24px;z-index:5}
+.logo{font-weight:600;letter-spacing:.5px;font-size:1.15rem}.logo b{color:var(--b)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px;box-shadow:0 0 14px var(--c);animation:pulse 2s infinite}
+.who{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mute)}
+.chip{background:var(--glass);border:1px solid #ffffff22;color:var(--ink);padding:6px 14px;border-radius:99px;cursor:pointer;font:inherit;transition:.25s}
+.chip.on,.chip:hover{background:linear-gradient(135deg,var(--a),var(--b));border-color:transparent}
+#stage{position:fixed;inset:0;display:grid;place-items:center}
+.core{text-align:center;pointer-events:none;padding:0 20px;transition:opacity .6s,transform .6s}
+.core h1{font-size:clamp(2.2rem,7vw,5.5rem);line-height:1;font-weight:700}
+.core em{font-style:normal;background:linear-gradient(90deg,var(--b),var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.core p{margin-top:14px;color:var(--mute);font-size:clamp(.85rem,2vw,1rem)}
+#worlds button{position:absolute;left:0;top:0;border:0;cursor:pointer;color:var(--ink);font-weight:600;font-family:inherit;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--col),#0b0c1f 75%);box-shadow:0 0 30px var(--col),inset 0 0 18px #ffffff30;transition:box-shadow .3s,filter .3s;will-change:transform}
+#worlds button span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:8px;white-space:nowrap;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;text-shadow:0 0 8px #000}
+#worlds button:hover,#worlds button:focus-visible{box-shadow:0 0 60px var(--col),inset 0 0 22px #fff6;outline:2px solid #fff;outline-offset:4px;filter:brightness(1.25)}
+.panel{position:fixed;inset:0;z-index:10;padding:min(12vh,110px) min(8vw,120px);background:rgba(5,6,15,.82);backdrop-filter:blur(14px);overflow:auto;animation:in .6s cubic-bezier(.2,.8,.2,1)}
+.panel[hidden]{display:none}
+.close{position:fixed;top:16px;left:24px;background:var(--glass);border:1px solid #ffffff33;color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit}
+.eyebrow{color:var(--b);letter-spacing:3px;text-transform:uppercase;font-size:.8rem}
+.panel h2{font-size:clamp(2rem,6vw,4.2rem);margin:10px 0 16px;line-height:1.05}
+.panel p#p-text{max-width:60ch;color:#cfd3f5;font-size:1.1rem;line-height:1.6}
+.panel ul{list-style:none;padding:0;margin:26px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:900px}
+.panel li{padding:16px 18px;border-radius:16px;background:var(--glass);border:1px solid #ffffff1a;opacity:0;animation:in .6s forwards;transition:transform .25s,border-color .25s}
+.panel li:hover{transform:translateY(-4px);border-color:var(--b)}
+.cta{display:inline-block;padding:14px 26px;border-radius:99px;color:#fff;text-decoration:none;font-weight:600;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 30px #6c5ce766}
+.foot{position:fixed;bottom:10px;width:100%;text-align:center;font-size:.72rem;color:#6d739c;z-index:3}
+body.warp .core{opacity:0;transform:scale(1.4)}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.6}}
+@media (max-width:600px){.who span{display:none}.panel{padding:90px 22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-persona="student">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="logo"><span class="dot"></span>Interact<b>Up</b></div>
+  <div class="who" role="group" aria-label="I am a…">
+    <span>I am a</span>
+    <button class="chip on" data-p="student">Student</button>
+    <button class="chip" data-p="college">College</button>
+    <button class="chip" data-p="brand">Brand</button>
+  </div>
+</header>
+
+<main id="stage">
+  <div class="core"><h1>Don't scroll.<br><em>Explore.</em></h1>
+  <p id="hint">Move your cursor to bend the sky. Pick a world to fly into.</p></div>
+  <nav id="worlds" aria-label="Worlds"></nav>
+</main>
+
+<section id="panel" class="panel" aria-live="polite" hidden>
+  <button id="close" class="close" aria-label="Back to the sky">← Back to sky</button>
+  <p class="eyebrow" id="p-eye"></p>
+  <h2 id="p-title"></h2>
+  <p id="p-text"></p>
+  <ul id="p-list"></ul>
+  <a class="cta" id="p-cta" href="#">Take the next step →</a>
+</section>
+
+<footer class="foot">Built for the InteractUp Nexus National Hackathon · <span id="clock"></span></footer>
+<script>(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const cv = $('#sky'), cx = cv.getContext('2d');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H, mx = -999, my = -999, speed = 1, persona = 'student';
+
+// ---- Content: every world speaks differently to each audience (edit freely) ----
+const WORLDS = [
+ {id:'about', name:'Origin', col:'#6c5ce7', eye:'Who we are',
+  title:{student:'A launchpad for your story', college:'A partner for your campus', brand:'A youth network that moves'},
+  text:{student:'InteractUp connects ambitious students with people, platforms and proof of work.', college:'We bring national-level energy, events and talent pipelines to your campus.', brand:'Reach engaged young talent through experiences they actually want to join.'},
+  items:['National youth community','Student-first mindset','Real projects, real outcomes']},
+ {id:'events', name:'Events', col:'#00d4ff', eye:'What happens here',
+  title:{student:'Compete. Build. Win.', college:'Host something unforgettable', brand:'Sponsor moments, not banners'},
+  text:{student:'Hackathons, challenges and summits that put you on a national stage.', college:'Co-host flagship events with proven playbooks and turnkey support.', brand:'Co-create challenges that put your product in builders’ hands.'},
+  items:['Hackathons','Summits & talks','Campus editions']},
+ {id:'community', name:'Community', col:'#ff7a59', eye:'Who is in orbit',
+  title:{student:'Find your crew', college:'Connect your students', brand:'Meet your next hires'},
+  text:{student:'Mentors, peers and teammates across the country — one tap away.', college:'Give your students a national peer network beyond the classroom.', brand:'A curated, active community of skilled young builders.'},
+  items:['Peer squads','Mentor circles','Alumni network']},
+ {id:'opps', name:'Opportunities', col:'#2ee59d', eye:'Where it leads',
+  title:{student:'Turn projects into offers', college:'Boost placements', brand:'Hire on proof, not résumés'},
+  text:{student:'Internships, pre-placement interviews and prizes for work that stands out.', college:'Direct pathways to internships and pre-placement interviews for your students.', brand:'Evaluate real submissions and recruit the people behind them.'},
+  items:['Internships','Pre-placement interviews','Cash prizes']},
+ {id:'join', name:'Join', col:'#ffd166', eye:'Your move',
+  title:{student:'Your seat is waiting', college:'Let’s partner', brand:'Let’s build together'},
+  text:{student:'Register, form a team of up to three and start building today.', college:'Tell us about your campus and we will be in touch.', brand:'Share your goals and we will design the right collaboration.'},
+  items:['Register','Partner with us','Say hello']}
+];
+
+// ---- Sky: stars bend toward the cursor and link up into constellations ----
+const stars = [];
+function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;}
+addEventListener('resize',()=>{size();layout();});size();
+const N = innerWidth<700?110:220;
+for(let i=0;i<N;i++)stars.push({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.8+.2,vx:0,vy:0});
+addEventListener('pointermove',e=>{mx=e.clientX*devicePixelRatio;my=e.clientY*devicePixelRatio;});
+addEventListener('pointerleave',()=>{mx=my=-999;});
+
+function sky(){
+  cx.fillStyle='rgba(5,6,15,.35)';cx.fillRect(0,0,W,H);
+  const R=190*devicePixelRatio;
+  for(const s of stars){
+    const dx=mx-s.x,dy=my-s.y,d=Math.hypot(dx,dy);
+    if(d<R&&d>1&&!calm){s.vx+=dx/d*.07*s.z;s.vy+=dy/d*.07*s.z;}
+    s.vx*=.94;s.vy*=.94;
+    s.x+=s.vx+(calm?0:s.z*.25*speed);s.y+=s.vy;
+    if(s.x>W)s.x=0;if(s.x<0)s.x=W;if(s.y>H)s.y=0;if(s.y<0)s.y=H;
+    const tail=speed>1?speed*s.z*6*devicePixelRatio:0;
+    cx.strokeStyle=`rgba(190,210,255,${.35+s.z*.6})`;cx.lineWidth=s.z*1.6*devicePixelRatio;
+    cx.beginPath();cx.moveTo(s.x-tail,s.y);cx.lineTo(s.x+.1,s.y+.1);cx.stroke();
+    if(d<R){ // constellation links near cursor
+      for(const t of stars){const e=Math.hypot(t.x-s.x,t.y-s.y);
+        if(e<90*devicePixelRatio&&Math.hypot(mx-t.x,my-t.y)<R){cx.strokeStyle=`rgba(0,212,255,${(1-e/(90*devicePixelRatio))*.5})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(t.x,t.y);cx.stroke();}}
+    }
+  }
+}
+
+// ---- Worlds orbit the center; real buttons for keyboard & screen readers ----
+const nav=$('#worlds'),els=[];
+WORLDS.forEach((w,i)=>{const b=document.createElement('button');b.style.setProperty('--col',w.col);
+  b.innerHTML=`<span>${w.name}</span>`;b.setAttribute('aria-label',`Open ${w.name}`);
+  b.onclick=()=>fly(w);nav.append(b);els.push(b);});
+let ox,oy,rx,ry;
+function layout(){ox=innerWidth/2;oy=innerHeight/2;rx=Math.min(innerWidth*.38,520);ry=Math.min(innerHeight*.32,260);
+  els.forEach(b=>b.style.setProperty('--s',(innerWidth<700?54:78)+'px'));}
+layout();
+let t=0;
+function orbit(){
+  t+=calm?0:.0035*(speed>1?4:1);
+  els.forEach((b,i)=>{const a=t+i*(Math.PI*2/els.length);const z=(Math.sin(a)+1)/2;
+    const sz=parseFloat(b.style.getPropertyValue('--s'));
+    const x=ox+Math.cos(a)*rx-sz/2,y=oy+Math.sin(a)*ry-sz/2;
+    b.style.transform=`translate(${x}px,${y}px) scale(${.75+z*.5})`;b.style.zIndex=Math.round(z*10);});
+}
+(function loop(){sky();orbit();speed+= (1-speed)*.06;requestAnimationFrame(loop);})();
+
+// ---- Fly into a world ----
+const panel=$('#panel');let last=null;
+function fly(w){last=document.activeElement;speed=18;document.body.classList.add('warp');
+  setTimeout(()=>{render(w);panel.hidden=false;$('#close').focus();},calm?0:650);cur=w;}
+let cur=null;
+function render(w){cur=w;$('#p-eye').textContent=w.eye+' · '+w.name;$('#p-title').textContent=w.title[persona];
+  $('#p-text').textContent=w.text[persona];
+  $('#p-list').innerHTML=w.items.map((x,i)=>`<li style="animation-delay:${i*.1+.2}s">${x}</li>`).join('');
+  const c=$('#p-cta');c.textContent=w.id==='join'?'Register on InteractUp →':'Take the next step →';c.href='https://www.interactup.in';c.target='_blank';c.rel='noopener';}
+$('#close').onclick=back;addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)back();});
+function back(){panel.hidden=true;document.body.classList.remove('warp');speed=10;last&&last.focus();}
+
+// ---- Persona switch re-writes the whole site ----
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{persona=c.dataset.p;document.body.dataset.persona=persona;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+  $('#hint').textContent={student:'Pick a world to see what it means for you.',college:'Showing the campus view — pick a world.',brand:'Showing the partner view — pick a world.'}[persona];
+  speed=6;if(!panel.hidden)render(cur);});
+
+// ---- Live local clock in footer ----
+setInterval(()=>$('#clock').textContent=new Date().toLocaleTimeString(),1000);
+})();
+</script>
+</body>
+</html>
