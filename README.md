@@ -8,7 +8,7 @@ Visitors explore five interactive worlds—Origin, Events, Community, Opportunit
 
 ## Live demo
 
-Add your deployed website URL here after publishing.
+https://interactups-avinash67.netlify.app
 
 ## Features
 
@@ -41,18 +41,15 @@ This is a static website. No build step or package installation is required.
 For a local development server, run either command from the repository root:
 
 ```bash
-python -m http.server 8000
+git init
+git add .
+git commit -m "Initial commit: InteractUp Constellation"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/interactup-constellation.git
+git push -u origin main
 ```
 
 Then visit `http://localhost:8000`.
-
-## Deploy with GitHub Pages
-
-1. Push the repository to GitHub.
-2. Open **Settings → Pages** in the repository.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)` folder, then save.
-5. Wait for GitHub Pages to publish the site. Copy the published URL into the **Live demo** section above.
 
 ## Project structure
 
@@ -88,14 +85,6 @@ See [`docs/TOOLS_AND_AI_DISCLOSURE.md`](docs/TOOLS_AND_AI_DISCLOSURE.md).
 - [Tools & AI Disclosure](docs/TOOLS_AND_AI_DISCLOSURE.md)
 - [Walkthrough Video Script](docs/WALKTHROUGH_VIDEO_SCRIPT.md)
 - [Submission Checklist](docs/SUBMISSION_CHECKLIST.md)
-
-## Important before submission
-
-- Replace `<TEAM NAME>` and `<NAMES>` in the AI disclosure.
-- Fill in the development environment, hosting, and browser-testing details in that document.
-- Accurately describe your own review, edits, and testing; do not claim work you did not perform.
-- Add the live deployed URL to this README.
-- Test the site on a phone and desktop, and complete the remaining hackathon checklist.
 
 ## License
 
